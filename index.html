@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Mutia 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #241734 0%, #120d1d 60%, #090610 100%);
+      color: #f8f0fc;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Partikel bintang halus */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 80% 20%, rgba(255,182,193,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 50% 70%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(2px 2px at 15% 85%, rgba(255,192,203,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 85% 75%, rgba(255,255,255,0.5), transparent);
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* Kontrol Musik */
+    .music-pill {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #f3d9fa;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 50;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 36px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== STAGE 1: ANIMASI BUNGA MEKAR ===== */
+    .flower-wrap {
+      position: relative;
+      width: 150px;
+      height: 170px;
+      margin: 0 auto 22px;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 0;
+      background: linear-gradient(to top, #1b4332, #52b788);
+      border-radius: 4px;
+      animation: growStem 1.6s ease forwards;
+    }
+
+    @keyframes growStem {
+      to { height: 95px; }
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: 34px;
+      width: 28px;
+      height: 14px;
+      background: linear-gradient(135deg, #40916c, #74c69d);
+      border-radius: 100% 0 100% 0;
+      opacity: 0;
+      animation: popLeaf 0.8s ease 1.1s forwards;
+    }
+
+    .leaf.left { left: 48px; transform: rotate(-25deg); }
+    .leaf.right { right: 48px; transform: scaleX(-1) rotate(-25deg); }
+
+    @keyframes popLeaf {
+      to { opacity: 1; }
+    }
+
+    .bloom {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 84px;
+      height: 84px;
+      animation: bloomOpen 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+    }
+
+    @keyframes bloomOpen {
+      to { transform: translateX(-50%) scale(1); }
+    }
+
+    .petal {
+      position: absolute;
+      width: 36px;
+      height: 54px;
+      left: 24px;
+      top: 10px;
+      background: linear-gradient(180deg, #ff8fab 0%, #fb6f92 65%, #c9184a 100%);
+      border-radius: 50% 50% 45% 45%;
+      transform-origin: bottom center;
+      box-shadow: 0 0 18px rgba(251, 111, 146, 0.35);
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(60deg); }
+    .petal:nth-child(3) { transform: rotate(120deg); }
+    .petal:nth-child(4) { transform: rotate(180deg); }
+    .petal:nth-child(5) { transform: rotate(240deg); }
+    .petal:nth-child(6) { transform: rotate(300deg); }
+
+    .flower-center {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle, #fff3b0, #f4a261);
+      border-radius: 50%;
+      top: 52px;
+      left: 30px;
+      box-shadow: 0 0 14px rgba(255, 224, 102, 0.8);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #ffe5ec;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #cdb4db;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* ===== TOMBOL ===== */
+    .btn {
+      border: none;
+      outline: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff758f, #c9184a);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(201, 24, 74, 0.4);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8f0fc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .wa-note {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: rgba(255, 117, 143, 0.14);
+      border: 1px solid rgba(255, 143, 171, 0.35);
+      color: #ffe5ec;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ===== STAGE 2: SURAT CINTA TYPING ===== */
+    .letter-box {
+      text-align: left;
+      min-height: 170px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #f5e6f7;
+      margin: 18px 0 24px;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background: #ff8fab;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* ===== STAGE 3: TOMBOL LARI-LARI ===== */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 22px;
+      min-height: 48px;
+    }
+
+    #btnNo {
+      position: relative;
+      transition: left 0.18s ease, top 0.18s ease;
+    }
+
+    /* Hujan Hati */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 40;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- File audio: taruh file MP3 bernama shape-of-my-heart.mp3 di folder yang sama -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="shape-of-my-heart.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="musicPill" class="music-pill" onclick="toggleMusic()">
+    <span id="musicStatus">♪ Shape of My Heart (On)</span>
+  </button>
+
+  <div class="container">
+    <!-- STAGE 1: BUNGA MEKAR -->
+    <section id="stage1" class="card">
+      <div class="flower-wrap">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        <div class="bloom">
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="petal"></div>
+          <div class="flower-center"></div>
+        </div>
+      </div>
+      <h1>Halo Adiks UIN, Mutia 🌸</h1>
+      <p class="subtitle">Ada sesuatu yang ingin aku bilang ke kamu. Buka pelan-pelan ya, nyalain volume biar makin berasa.</p>
+      <button class="btn btn-primary" onclick="openLetter()">Buka Pesan</button>
+    </section>
+
+    <!-- STAGE 2: SURAT CINTA -->
+    <section id="stage2" class="card hidden">
+      <h1>Untuk Mutia 💌</h1>
+      <div class="letter-box">
+        <span id="typedText"></span><span class="cursor"></span>
+      </div>
+      <button id="btnNext" class="btn btn-primary hidden" onclick="showQuestion()">Lanjut...</button>
+    </section>
+
+    <!-- STAGE 3: PERTANYAAN + TOMBOL LARI -->
+    <section id="stage3" class="card hidden">
+      <h1>Jadi, Mutia... 🌙</h1>
+      <p class="subtitle">Dari kedekatan kita selama beberapa hari ini, rasanya tidak lengkap kalau hanya sekedar teman saja.<br><br><strong>Mau ga jadi bucinan ku a.k.a kekasih?</strong></p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="acceptLove()">Ya, Mau ❤️</button>
+        <button id="btnNo" class="btn btn-secondary">Enggak 😜</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4: DITERIMA -->
+    <section id="stage4" class="card hidden">
+      <h1>Yeay! Resmi nih ❤️</h1>
+      <p class="subtitle">Makasih ya Mutia sudah mau terima aku. Janji bakal selalu jaga kamu dan bikin hari-hari kamu lebih berwarna.</p>
+      <div class="wa-note">📸 Screenshot layar ini terus kirim ke WhatsApp aku ya! 💬</div>
+    </section>
+  </div>
+
+  <script>
+    // Ubah isi surat di sini sesuai keinginanmu
+    const letterContent =
+      "Halo adiks UIN,\nMutia...\n\n" +
+      "Dari kedekatan kita selama beberapa hari ini, rasanya tidak lengkap kalau hanya sekedar teman saja.";
+
+    // File shape-of-my-heart.mp3 sudah khusus bagian reff (~27 detik), mulai dari detik 0.
+    const CHORUS_START_SEC = 0;
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicPill = document.getElementById("musicPill");
+    const musicStatus = document.getElementById("musicStatus");
+    let isPlaying = false;
+
+    function openLetter() {
+      document.getElementById("stage1").classList.add("hidden");
+      document.getElementById("stage2").classList.remove("hidden");
+      typeWriter(letterContent, 0);
+    }
+
+    function playChorus() {
+      musicPill.style.display = "flex";
+
+      const startAtChorus = () => {
+        if (!isNaN(bgMusic.duration) && bgMusic.duration > CHORUS_START_SEC) {
+          bgMusic.currentTime = CHORUS_START_SEC;
+        } else {
+          bgMusic.currentTime = 0;
+        }
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicStatus.textContent = "♪ Shape of My Heart (On)";
+        }).catch(() => {
+          musicStatus.textContent = "♪ Tap untuk putar musik";
+        });
+      };
+
+      if (bgMusic.readyState >= 1) {
+        startAtChorus();
+      } else {
+        bgMusic.addEventListener("loadedmetadata", startAtChorus, { once: true });
+        bgMusic.play().then(() => {
+          isPlaying = true;
+        }).catch(() => {
+          musicStatus.textContent = "♪ Tap untuk putar musik";
+        });
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicStatus.textContent = "♪ Musik Dijeda";
+      } else {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicStatus.textContent = "♪ Shape of My Heart (On)";
+        }).catch(() => {
+          musicStatus.textContent = "♪ File MP3 belum ada";
+        });
+      }
+    }
+
+    function typeWriter(text, index) {
+      if (index < text.length) {
+        document.getElementById("typedText").textContent += text.charAt(index);
+        setTimeout(() => typeWriter(text, index + 1), 38);
+      } else {
+        document.getElementById("btnNext").classList.remove("hidden");
+      }
+    }
+
+    function showQuestion() {
+      document.getElementById("stage2").classList.add("hidden");
+      document.getElementById("stage3").classList.remove("hidden");
+    }
+
+    // Logika Tombol "Enggak" Lari-lari
+    const btnNo = document.getElementById("btnNo");
+    function moveNoButton() {
+      if (btnNo.parentElement !== document.body) {
+        document.body.appendChild(btnNo);
+      }
+      const padding = 20;
+      const maxX = window.innerWidth - btnNo.offsetWidth - padding;
+      const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      btnNo.style.position = "fixed";
+      btnNo.style.zIndex = "60";
+      btnNo.style.left = randomX + "px";
+      btnNo.style.top = randomY + "px";
+    }
+
+    btnNo.addEventListener("mouseenter", moveNoButton);
+    btnNo.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function acceptLove() {
+      document.getElementById("stage3").classList.add("hidden");
+      btnNo.classList.add("hidden");
+      document.getElementById("stage4").classList.remove("hidden");
+      playChorus();
+      startHearts();
+    }
+
+    function startHearts() {
+      const emojis = ["❤️", "🌸", "💖", "✨"];
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4600);
+      }, 180);
+    }
+  </script>
+</body>
+</html>
